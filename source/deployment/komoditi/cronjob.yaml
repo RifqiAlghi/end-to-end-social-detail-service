@@ -1,0 +1,53 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: sc-komoditi-v1
+  labels:
+    app: smart-crawler
+    kind: crawler-geostrategic-komoditi-v1
+spec:
+  schedule: "0 12 * * *"
+  concurrencyPolicy: Allow
+  suspend: false
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: smart-crawler
+            kind: sc-geostrategic-komoditi-v1
+        spec:
+          hostAliases:
+            - ip: "192.168.24.201"
+              hostnames:
+                - "kafka01.production02.bt"
+            - ip: "192.168.24.202"
+              hostnames:
+                - "kafka02.production02.bt"
+            - ip: "192.168.24.203"
+              hostnames:
+                - "kafka03.production02.bt"
+            - ip: "192.168.24.204"
+              hostnames:
+                - "kafka04.production02.bt"
+            - ip: "192.168.24.205"
+              hostnames:
+                - "kafka05.production02.bt"
+            - ip: "192.168.24.206"
+              hostnames:
+                - "kafka06.production02.bt"
+          containers:
+            - name: sc-kemendikbud-dapobud3-v1
+              image: 192.168.202.50/clipper/smart-crawler/sc-komoditi-v1
+              imagePullPolicy: IfNotPresent
+              args:
+                - crawler
+                - "--mode=komoditi"
+              resources:
+                limits:
+                  cpu: "3"
+                  memory: "3Gi"
+                requests:
+                  cpu: "128m"
+                  memory: "256Mi"
+          restartPolicy: OnFailure

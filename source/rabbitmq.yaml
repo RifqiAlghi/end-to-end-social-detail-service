@@ -1,0 +1,6 @@
+RabbitMQ:
+  Host: 192.168.20.105
+  Port: 5672
+  User: dev
+  Password: rahasia2020
+  VHost: /dev

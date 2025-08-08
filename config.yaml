@@ -1,0 +1,15 @@
+project:
+  name: sc-komoditi-v1
+  pic: aristu
+  deployment_base_dir: source/deployment/komoditi
+  docker:
+    image:
+      name: sc-komoditi-v1
+    registry:
+      address: 192.168.202.50
+      protocol: http
+      credential: harbor-credentials
+    namespace: clipper/smart-crawler
+  kubernetes:
+    cluster: ph
+    namespace: sc-geostrategic

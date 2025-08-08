@@ -1,0 +1,10 @@
+.idea/*
+deployment/
+*.pyc
+*.log
+*.log.*
+.fuse_hidden*
+venv/
+venv-dev/
+!test
+test*.*
