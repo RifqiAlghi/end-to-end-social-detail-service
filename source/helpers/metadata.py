@@ -22,7 +22,7 @@ class Metadata:
             "category": kwargs.get('category'),
             "sub_category": kwargs.get('sub_category'),
             "path_data" : kwargs.get('path_data'),
-            "path": path_data_raw if isinstance(path_data_raw, list) else [path_data_raw],
+            "paths": path_data_raw if isinstance(path_data_raw, list) else [path_data_raw],
             "crawling_time": int(datetime.now().timestamp()),
             "region": kwargs.get('region'),
             "level": kwargs.get('level'),

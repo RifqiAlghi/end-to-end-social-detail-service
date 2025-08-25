@@ -32,42 +32,8 @@ if __name__ == "__main__":
 
     args = argp.parse_args()
     
-    if args.which == "crawler":   
-        if args.mode == "map":
-            from controllers.map.crawling import MapCrawling
-            c = MapCrawling(**args.__dict__)
+    if args.which == "crawler":
+        if args.mode == "property":
+            from controllers.crawler import RumaID
+            c = RumaID(**args.__dict__)
             asyncio.run(c.main())
-        
-        
-        
-            
-        if args.mode == "visual":
-            from controllers.visual.crawling import Visual
-            c = Visual(**args.__dict__)
-            asyncio.run(c.main())
-        
-        if args.mode == "groperti":
-            from controllers.groperti.crawling import Groperti
-            c = Groperti(**args.__dict__)
-            asyncio.run(c.main())
-        
-        if args.mode == "cariproperti":
-            from controllers.cariproperti.crawling import CariProperti
-            c = CariProperti(**args.__dict__)
-            asyncio.run(c.main())
-            
-        if args.mode == "komoditi":
-            from controllers.komoditi.crawling import Komoditi
-            c = Komoditi(**args.__dict__)
-            asyncio.run(c.main())
-        
-        if args.mode == "smesco":
-            if args.type == "pusher":
-                from controllers.smesco.crawling import Smesco
-                c = Smesco(**args.__dict__)
-                asyncio.run(c.pusher())
-            
-            if args.type == "handler":
-                from controllers.smesco.crawling import Smesco
-                c = Smesco(**args.__dict__)
-                asyncio.run(c.main())

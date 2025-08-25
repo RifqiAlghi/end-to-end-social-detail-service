@@ -1,0 +1,116 @@
+{
+  "code": 200,
+  "message": "Success getting data",
+  "data": {
+    "id": 134166,
+    "name": "ruma cilandak",
+    "price": "4698000000",
+    "partnership": null,
+    "partnership_img": null,
+    "company": "UBR",
+    "company_img": false,
+    "SEOcity": "jakarta-selatan",
+    "SEOdistric": "pasar-minggu",
+    "locationshortdesc": "Pasar Minggu, Jakarta Selatan",
+    "description": "Experience modern living at Ruma Cilandak, where sleek design meets comfort. Located in a prime area, you’ll enjoy easy access to everything the city has to offer. Ruma Cilandak perfectly blends convenience with contemporary style, built for those who value quality and a great location.\r\n\r\n&nbsp;\r\n<ul>\r\n \t<li>Walking distance to Cilandak Town Square</li>\r\n \t<li>7 Minutes to Urban Forest</li>\r\n \t<li>4 Minutes to Tol JORR</li>\r\n \t<li>25 Minutes to Gelora Bung Karno</li>\r\n</ul>\r\n&nbsp;",
+    "location": "Jakarta Selatan",
+    "floor": "3",
+    "bedroom": "4+1",
+    "bathroom": "4+1",
+    "luas-tanah": "92",
+    "luas-bangunan": "260",
+    "longitude": "106.80283321631322",
+    "latitude": "-6.291114735692061",
+    "label": "New",
+    "rumah_contoh": "belum ada",
+    "access_tol": "Tol Fatmawati 1 (6 Menit), Tol Fatmawati 2 (5 Menit), Tol Cilandak Utama (5 Menit), Tol Ampera 1 (6 Menit), Tol Ampera 2 (6 Menit)",
+    "info_banjir": "tidak banjir",
+    "info_macet": "Tidak macet, namun saat jam pulang kerja kondisi macet hanya di lampu merah fatmawati",
+    "meta-label": "Ruma Cilandak",
+    "meta-desc": "Ruma Cilandak di Jakarta Selatan, menawarkan hunian modern dengan desain elegan dan lokasi strategis. Nikmati kenyamanan tinggal di kawasan premium dengan akses mudah ke pusat kota.",
+    "amenities": [
+      {
+        "icon": "uploads/2024/01/One-Gate-System.svg",
+        "text": "one gate system"
+      },
+      {
+        "icon": "uploads/2024/01/rooftop.svg",
+        "text": "rooftop"
+      },
+      {
+        "icon": "uploads/2024/01/cctv-camera-1.svg",
+        "text": "security 24/7"
+      },
+      {
+        "icon": "uploads/2024/01/carport.svg",
+        "text": "carport"
+      },
+      {
+        "icon": "uploads/2024/01/balcony.svg",
+        "text": "balcony"
+      }
+    ],
+    "instagram": [
+      {
+        "instagram_posts_url": "https://www.instagram.com/p/DATCR98ycIp/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+        "thumbnail_post": "https://admin.ruma.id/wp-content/uploads/2024/09/Screenshot-2024-11-07-at-14.14.41.png"
+      },
+      {
+        "instagram_posts_url": "https://www.instagram.com/p/DItL5Dsye6z/",
+        "thumbnail_post": "https://admin.ruma.id/wp-content/uploads/2024/09/Screenshot-2025-05-07-at-11.49.44.png"
+      }
+    ],
+    "gallery": [
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V1-R2-scaled.jpg",
+        "caption": "V1 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V2-R4-scaled.jpg",
+        "caption": "V2 &#8211; R4",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V3-R2-scaled.jpg",
+        "caption": "V3 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V4-R2-scaled.jpg",
+        "caption": "V4 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V5-R3-scaled.jpg",
+        "caption": "V5 &#8211; R3",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V6-R3-scaled.jpg",
+        "caption": "V6 &#8211; R3",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V7-R2-scaled.jpg",
+        "caption": "V7 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V8-R2-scaled.jpg",
+        "caption": "V8 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V9-R2-scaled.jpg",
+        "caption": "V9 &#8211; R2",
+        "alt": ""
+      },
+      {
+        "url": "https://admin.ruma.id/wp-content/uploads/2024/10/V10-R2-scaled.jpg",
+        "caption": "V10 &#8211; R2",
+        "alt": ""
+      }
+    ]
+  }
+}
