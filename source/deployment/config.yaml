@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: config-sc-smesco-v1
+  name: config-sc-bloomberg-market-data
 data:
   config.ini: |
-    [log]
-    path = /tmp/log
-    sectionable = 0
+    [telegram]
+    TOKEN = 7707008673:AAF96d07udqFhwr0Rs5CnbeuIdUfSllVSL4
+    CHAT_ID = -4855447939
   logging.yaml: |
     version: 1
     disable_existing_loggers: False

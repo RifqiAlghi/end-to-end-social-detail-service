@@ -18,9 +18,9 @@ class Metadata:
             "range_data": kwargs.get('range_data'),
             "create_date": int(datetime.now().timestamp()),
             "update_date": int(datetime.now().timestamp()),
-            "description": kwargs.get('description'),
+            "description": kwargs.get('description',None),
             "category": kwargs.get('category'),
-            "sub_category": kwargs.get('sub_category'),
+            "sub_category": kwargs.get('sub_category',None),
             "path_data" : kwargs.get('path_data'),
             "paths": path_data_raw if isinstance(path_data_raw, list) else [path_data_raw],
             "crawling_time": int(datetime.now().timestamp()),
@@ -29,9 +29,7 @@ class Metadata:
             "stage": "Crawling data",
             "schedule_interval": kwargs.get('schedule_interval'),
             "crawl_method" : kwargs.get('crawl_method'),
-            "content_type" : content_type if isinstance(content_type, list) else [content_type],
-            "file_size" : int(kwargs.get('file_size'))
-            
+            "content_type" : content_type if isinstance(content_type, list) else [content_type]
         }
         
         return metadata

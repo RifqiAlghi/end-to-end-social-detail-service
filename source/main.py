@@ -33,7 +33,8 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "property":
-            from controllers.crawler import RumaID
-            c = RumaID(**args.__dict__)
-            asyncio.run(c.main())
+        if args.mode == "bloomberg":
+            if args.type == 'marketData':
+                from controllers.crawler import BloombergMarketData
+                c = BloombergMarketData(**args.__dict__)
+                asyncio.run(c.main())

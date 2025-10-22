@@ -50,14 +50,14 @@ class Controllers(ABC):
             password=kwargs.get("ssdb_password"),
             max_connections=500,
         )
-        self.client_kwargs = {
-            "key": self.config.get("s3fs", "access_key"),
-            "secret": self.config.get("s3fs", "secret_key"),
-            "endpoint_url": self.config.get("s3fs", "url"),
-            "anon": False,
-        }
-        self.s3 = s3fs.core.S3FileSystem(**self.client_kwargs)
-        self.s3_bucket = self.config.get("s3fs", "buckets")
+        # self.client_kwargs = {
+        #     "key": self.config.get("s3fs", "access_key"),
+        #     "secret": self.config.get("s3fs", "secret_key"),
+        #     "endpoint_url": self.config.get("s3fs", "url"),
+        #     "anon": False,
+        # }
+        # self.s3 = s3fs.core.S3FileSystem(**self.client_kwargs)
+        # self.s3_bucket = self.config.get("s3fs", "buckets")
 
 
     async def main(self):
