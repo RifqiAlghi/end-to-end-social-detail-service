@@ -25,7 +25,7 @@ spec:
                 - '--type=marketData'
               imagePullPolicy: IfNotPresent
               volumeMounts:
-                - mountPath: /app/config.ini
+                - mountPath: /app/source/config.ini
                   name: config
                   subPath: config.ini
           volumes:
