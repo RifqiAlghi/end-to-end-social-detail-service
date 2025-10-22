@@ -10,4 +10,4 @@ venv-dev/
 test*.*
 download
 metadata
-config.ini
+*.ini
