@@ -119,27 +119,27 @@ class BloombergMarketData(Controllers):
             self.log.success(f'success send metadata to kafka topic sc_bloomberg_market_data_daily')
             alert += f'✅ Success send metadata to kafka topic sc_bloomberg_market_data_daily\n'
 
-            domain = urlparse(self.base_url).netloc
+            # domain = urlparse(self.base_url).netloc
 
-            metadata = self.metadata.generate(
-                link=self.base_url,
-                tags=[domain, 'statistik', 'lembaga international'],
-                source=domain,
-                title="USD-IDR X-RATE Indonesia",
-                category="Ekonomi",
-                path_data='sc_bloomberg_market_data_daily',
-                path=['sc_bloomberg_market_data_daily'],
-                region='Internasional',
-                level='Negara',
-                schedule_interval='daily',
-                crawl_method='Html Scraping',
-                content_type=['json']
-            )
+            # metadata = self.metadata.generate(
+            #     link=self.base_url,
+            #     tags=[domain, 'statistik', 'lembaga international'],
+            #     source=domain,
+            #     title="USD-IDR X-RATE Indonesia",
+            #     category="Ekonomi",
+            #     path_data='sc_bloomberg_market_data_daily',
+            #     path=['sc_bloomberg_market_data_daily'],
+            #     region='Internasional',
+            #     level='Negara',
+            #     schedule_interval='daily',
+            #     crawl_method='Html Scraping',
+            #     content_type=['json']
+            # )
 
-            message = json.dumps(metadata)
-            self.rabbit.send('portal.request', 'portal.request.se', message)
-            self.log.success(f"success send metadata to rabbitmq")
-            alert += f'✅ success send metadata to rabbitmq\n'
+            # message = json.dumps(metadata)
+            # self.rabbit.send('portal.request', 'portal.request.se', message)
+            # self.log.success(f"success send metadata to rabbitmq")
+            # alert += f'✅ success send metadata to rabbitmq\n'
             alert += f'🕒 {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}'
 
             self.send_telegram_alert(alert)
