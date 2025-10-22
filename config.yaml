@@ -1,15 +1,15 @@
 project:
-  name: sc-komoditi-v1
-  pic: aristu
-  deployment_base_dir: source/deployment/komoditi
+  name: sc-bloomberg-markets-data
+  pic: rifqi
+  deployment_base_dir: source/deployment
   docker:
     image:
-      name: sc-komoditi-v1
+      name: bloomberg-markets-data
     registry:
-      address: 192.168.202.50
+      address: 192.168.104.22
       protocol: http
-      credential: harbor-credentials
+      credential: TestingClipper_regcred_dev
     namespace: clipper/smart-crawler
   kubernetes:
     cluster: ph
-    namespace: sc-geostrategic
+    namespace: dev-crawler
