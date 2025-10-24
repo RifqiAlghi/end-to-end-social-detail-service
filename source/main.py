@@ -33,8 +33,8 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "bloomberg":
-            if args.type == 'marketData':
-                from controllers.crawler import BloombergMarketData
-                c = BloombergMarketData(**args.__dict__)
+        if args.mode == "irmct":
+            if args.type == 'case':
+                from controllers.crawler import IrmctOrg
+                c = IrmctOrg(**args.__dict__)
                 asyncio.run(c.main())
