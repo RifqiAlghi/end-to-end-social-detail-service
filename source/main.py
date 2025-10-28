@@ -33,8 +33,33 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "irmct":
-            if args.type == 'case':
-                from controllers.crawler import IrmctOrg
-                c = IrmctOrg(**args.__dict__)
+        if args.mode == "fbi_gov":
+            if args.type == 'ten_most_wanted_fugitives':
+                from controllers.ten_most_wanted_fugitives import FBIGov
+                c = FBIGov(**args.__dict__)
+                asyncio.run(c.main())
+            elif args.type == 'fugitives':
+                from controllers.fugitives import FBIGov
+
+                c = FBIGov(**args.__dict__)
+                asyncio.run(c.main())
+            elif args.type == 'terrorism':
+                from controllers.terrorism import FBIGov
+
+                c = FBIGov(**args.__dict__)
+                asyncio.run(c.main())
+            elif args.type == 'kidnappings':
+                from controllers.kidnappings import FBIGov
+
+                c = FBIGov(**args.__dict__)
+                asyncio.run(c.main())
+            elif args.type == 'parental_kidnappings':
+                from controllers.parental_kidnappings import FBIGov
+
+                c = FBIGov(**args.__dict__)
+                asyncio.run(c.main())
+            elif args.type == 'seeking_info':
+                from controllers.seeking_information import FBIGov
+
+                c = FBIGov(**args.__dict__)
                 asyncio.run(c.main())
