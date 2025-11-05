@@ -33,8 +33,8 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "icc-cpi":
-            if args.type == 'defendants':
-                from controllers.crawler import ICC
-                c = ICC(**args.__dict__)
+        if args.mode == "dea_gov":
+            if args.type == 'fugitives':
+                from controllers.crawler import DEAGov
+                c = DEAGov(**args.__dict__)
                 asyncio.run(c.main())

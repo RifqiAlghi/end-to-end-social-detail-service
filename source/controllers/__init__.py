@@ -25,12 +25,7 @@ class Controllers(ABC):
         self.config.read(kwargs.get("config"))
         self.log = logger
         self.ip_proxy = [
-            "http://pxuser:r@h@s!@2o2o@128.199.72.204:8252",
-            "http://pxuser:r@h@s!@2o2o@178.128.212.221:8252",
-            "http://pxuser:r@h@s!@2o2o@128.199.129.28:8252",
-            "http://pxuser:r@h@s!@2o2o@167.99.104.158:8252",
-            "http://pxuser:r@h@s!@2o2o@165.22.117.25:8252",
-            "http://pxuser:r@h@s!@2o2o@134.209.179.224:8252",
+            "http://CDGpCViqj0EYiSQ1:iVb8XldT3hy0QfzO@geo.iproyal.com:12321"
         ]
         self.faker = Faker()
         if kwargs.get("source"):
