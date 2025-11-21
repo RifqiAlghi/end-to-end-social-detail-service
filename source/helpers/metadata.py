@@ -14,7 +14,7 @@ class Metadata:
             "tags": tags if isinstance(tags, list) else [tags],
             "source": kwargs.get('source'),
             "title": kwargs.get('title'),
-            "sub_title": None,
+            "sub_title": kwargs.get('sub_title',None),
             "range_data": kwargs.get('range_data'),
             "create_date": int(datetime.now().timestamp()),
             "update_date": int(datetime.now().timestamp()),

@@ -33,8 +33,131 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "dea_gov":
-            if args.type == 'fugitives':
-                from controllers.crawler import DEAGov
-                c = DEAGov(**args.__dict__)
-                asyncio.run(c.main())
+        if args.mode == "kemendagri":
+            if args.type == 'dashboard_uhc':
+                from controllers.crawler_bpjs_kesehatan import BpjsKesehatan
+                c = BpjsKesehatan(**args.__dict__)
+                asyncio.run(c.dashboard_uhc())
+
+            elif args.type == 'table_bpjs_seprov':
+                from controllers.crawler_bpjs_kesehatan import BpjsKesehatan
+                c = BpjsKesehatan(**args.__dict__)
+                asyncio.run(c.table_bpjs_seprov())
+
+            elif args.type == 'tabel_bpjs_provkabkota':
+                from controllers.crawler_bpjs_kesehatan import BpjsKesehatan
+                c = BpjsKesehatan(**args.__dict__)
+                asyncio.run(c.tabel_bpjs_provkabkota())
+
+            elif args.type == 'dashboard_uhc_sub_giat':
+                from controllers.crawler_bpjs_kesehatan import BpjsKesehatan
+                c = BpjsKesehatan(**args.__dict__)
+                asyncio.run(c.dashboard_uhc_sub_giat())
+
+            elif args.type == 'dashboard_uhc_sro':
+                from controllers.crawler_bpjs_kesehatan import BpjsKesehatan
+                c = BpjsKesehatan(**args.__dict__)
+                asyncio.run(c.dashboard_uhc_sro())
+
+
+
+            elif args.type == 'dashboard_kemiskinan_ekstrim':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.dashboard_kemiskinan_ekstrim())
+
+            elif args.type == 'table_kemiskinan_seprov':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.tabel_ke_seprovinsi())
+            #
+            elif args.type == 'tabel_kemiskinan_provkabkota':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.tabel_ke_provkabkota())
+            #
+            elif args.type == 'dashboard_kemiskinan_sub_giat':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.dashboard_sub_giat())
+            #
+            elif args.type == 'dashboard_kemiskinan_sro':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.dashboard_sro())
+
+            elif args.type == 'dashboard_kemiskinan_ssro':
+                from controllers.crawler_kemiskinan_ekstrim import KemiskinanEkstrim
+                c = KemiskinanEkstrim(**args.__dict__)
+                asyncio.run(c.dashboard_ssro())
+
+
+
+
+            elif args.type == 'dashboard_stunting':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.dashboard_beresiko_stunting())
+
+            elif args.type == 'table_stunting_seprov':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.tabel_seprovinsi())
+
+            elif args.type == 'tabel_stunting_provkabkota':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.tabel_provkabkota())
+
+            elif args.type == 'dashboard_stunting_sub_giat':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.dashboard_sub_giat())
+
+            elif args.type == 'dashboard_stunting_sro':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.dashboard_sro())
+
+            elif args.type == 'dashboard_stunting_ssro':
+                from controllers.crawler_stunting import Stunting
+                c = Stunting(**args.__dict__)
+                asyncio.run(c.dashboard_ssro())
+
+
+
+
+            elif args.type == 'dashboard_depodik':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.dashboard_dapodik())
+
+            elif args.type == 'dashboard_dapodik_jumlah_anak_sekolah':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.dashboard_dapodik_jumlah_anak_sekolah())
+
+            elif args.type == 'dashboard_dapodik_cross_analisis_ats_seprovinsi':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.dashboard_dapodik_cross_analisis_ats_seprovinsi())
+
+            elif args.type == 'tabel_dapodik_nasional':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.tabel_dapodik_nasional())
+
+            elif args.type == 'detail_tabel_dapodik_nasional':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.detail_tabel_dapodik_nasional())
+
+            elif args.type == 'sub_rincian_objek_':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_rincian_objek_())
+
+            elif args.type == 'sub_sub_rincian_objek_':
+                from controllers.crawler_depodik import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_sub_rincian_objek_())

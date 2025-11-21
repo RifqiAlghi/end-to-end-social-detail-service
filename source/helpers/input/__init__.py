@@ -13,8 +13,8 @@ class Input:
     def exception_handler(self, e, **kwargs):
         self.driver.exception_handler(e, **kwargs)
 
-    def put_message(self, **kwargs):
-        self.driver.put_message(**kwargs)
+    def put(self, **kwargs):
+        self.driver.put(**kwargs)
 
     def __iter__(self):
         yield from self.driver

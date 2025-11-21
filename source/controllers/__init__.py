@@ -3,7 +3,7 @@ import re
 import time
 import redis
 
-
+from curl_cffi.requests import AsyncSession
 from faker import Faker
 from httpx import AsyncClient, Response
 from loguru import logger
@@ -14,6 +14,8 @@ from abc import ABC
 from configparser import ConfigParser
 from helpers.input import Input
 from helpers.output import Output
+from library.disphub_service import DisphubService
+from library.token_management import TokenManagement
 from helpers.output.driver.s3 import S3OutputDriver
 
 class Controllers(ABC):
@@ -44,6 +46,12 @@ class Controllers(ABC):
             password=kwargs.get("ssdb_password"),
             max_connections=500,
         )
+        self.email = 'admin@example.com'
+        self.password = 'boO#AqJf4NGFxhdQ0hME'
+        self.base_url = "https://sipdhub.kemendagri.go.id"
+        self.disphub_service = DisphubService()
+        self.token = TokenManagement()
+
         # self.client_kwargs = {
         #     "key": self.config.get("s3fs", "access_key"),
         #     "secret": self.config.get("s3fs", "secret_key"),
@@ -54,30 +62,30 @@ class Controllers(ABC):
         # self.s3_bucket = self.config.get("s3fs", "buckets")
 
 
-    async def main(self):
-        # await self.handler()
-        
-        jobs = self.input or [{}]
-        for job in jobs:
-            if not job:
-                self.log.info("No jobs available")
-                continue
-            self.job = job
-            try:
-                await self.handler(job)
-            except Exception as e:
-                # raise e
-                self.exceptions_handler(e)
+    # async def main(self):
+    #     # await self.handler()
+    #
+    #     jobs = self.input or [{}]
+    #     for job in jobs:
+    #         if not job:
+    #             self.log.info("No jobs available")
+    #             continue
+    #         self.job = job
+    #         try:
+    #             await self.handler(job)
+    #         except Exception as e:
+    #             # raise e
+    #             self.exceptions_handler(e)
 
     async def handler(self, job: dict):
         pass
 
-    def exceptions_handler(self, e):
-        self.log.error(e)
-        if re.search("Too Many Requests", str(e)):
-            self.input.exception_handler(e, action="bury")
-        else:
-            self.input.exception_handler(e, action="delete")
+    # def exceptions_handler(self, e):
+    #     self.log.error(e)
+    #     if re.search("Too Many Requests", str(e)):
+    #         self.input.exception_handler(e, action="bury")
+    #     else:
+    #         self.input.exception_handler(e, action="delete")
 
     async def get_proxy_webshare(self):
         session: AsyncClient = AsyncClient()
