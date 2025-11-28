@@ -144,15 +144,13 @@ spec:
           image: registry.blackeye.id/crawler/smart-crawler/sc-sipdhub-kemendagri
           imagePullPolicy: IfNotPresent
           args:
-            - "--input=kemendagri_stunting_detail_anggaran"
+            - "--input=kemendagri_stunting_sub_rincian"
             - "--source=beanstalk"
             - "--beanstalk-host=10.11.121.100"
             - "--beanstalk-port=11303"
-            - "--output=kemendagri_stunting_sub_rincian"
-            - "--destination=beanstalk"
             - crawler
             - "--mode=kemendagri"
-            - "--type=dashboard_stunting_sro"
+            - "--type=dashboard_stunting_ssro"
           resources:
             limits:
               cpu: "3"
