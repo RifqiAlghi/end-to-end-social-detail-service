@@ -147,7 +147,7 @@ class Stunting(Controllers):
         for data in datas:
             prov_code = data['kode_prov']
 
-            prov = re.sub('\W+', '_', data['nama_prov']).lower()
+            prov = re.sub(r'\W+', '_', data['nama_prov']).lower()
 
             job_prov_kab_kota = {
                 "prov": prov,
@@ -222,7 +222,7 @@ class Stunting(Controllers):
             self.log.success(f"success get meta_data {file_name}")
 
             for data in datas:
-                kab_kota = re.sub('\W+', '_', data['nama_kabupaten']).lower()
+                kab_kota = re.sub(r'\W+', '_', data['nama_kabupaten']).lower()
 
                 job_sub_giat = {
                     "prov": job.get('prov'),
@@ -352,7 +352,7 @@ class Stunting(Controllers):
 
             datas = res.get('data').get('detail_stunting_subgiat_sro')
             kode_sub_giat = job.get('kode_sub_giat')
-            file_name = re.sub('\W+', '', kode_sub_giat)
+            file_name = re.sub(r'\W+', '', kode_sub_giat)
             s3_path = f'{self.path}/{job.get("prov")}/{job.get("kab_kota")}/{job.get("sub_giat")}/{file_name}/{file_name}.json'
 
             # os.makedirs(
@@ -436,9 +436,9 @@ class Stunting(Controllers):
                 "data":res.get('data')
             }
 
-            kode_sub_giat = re.sub('\W+', '', job.get('kode_sub_giat'))
+            kode_sub_giat = re.sub(r'\W+', '', job.get('kode_sub_giat'))
             kode_sro = job.get('kode_sro')
-            file_name = re.sub('\W+', '', kode_sro)
+            file_name = re.sub(r'\W+', '', kode_sro)
             s3_path = f'{self.path}/{job.get("prov")}/{job.get("kab_kota")}/{job.get("sub_giat")}/{kode_sub_giat}/{file_name}/{file_name}.json'
 
             # os.makedirs(
