@@ -2,6 +2,7 @@ import random
 import re
 import time
 import redis
+import asyncio
 
 from curl_cffi.requests import AsyncSession
 from faker import Faker
@@ -135,3 +136,36 @@ class Controllers(ABC):
             time.sleep(1)
         self.log.success("success change ip")
         time.sleep(2)
+
+    @staticmethod
+    def async_retry(delay: int = 60, exceptions=(Exception,)):
+        from functools import wraps
+
+        """
+        Decorator untuk retry fungsi async tanpa batas.
+
+        Dipakai di file lain:
+            from controllers import Controllers
+
+            class DisphubService:
+                @Controllers.async_retry(delay=20)
+                async def get_ssro(...):
+                    ...
+        """
+
+        def decorator(func):
+            @wraps(func)
+            async def wrapper(*args, **kwargs):
+                attempt = 0
+                while True:
+                    attempt += 1
+                    try:
+                        return await func(*args, **kwargs)
+                    except exceptions as e:
+                        print(f"[retry] {func.__name__} percobaan ke-{attempt} gagal: {e!r}")
+                        print(f"[retry] coba lagi dalam {delay} detik...\n")
+                        await asyncio.sleep(delay)
+
+            return wrapper
+
+        return decorator

@@ -5,6 +5,7 @@ import re
 import traceback
 import requests
 import urllib.parse
+import time
 
 from s3 import S3
 from slugify import slugify
@@ -25,6 +26,7 @@ python main.py --input=kemendagri_stunting_detail_anggaran --source=beanstalk --
 python main.py --input=kemendagri_stunting_sub_rincian --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 crawler --mode=kemendagri --type=dashboard_stunting_ssro 
 
 '''
+
 
 class Stunting(Controllers):
     def __init__(self, *args, **kwargs):
@@ -311,6 +313,7 @@ class Stunting(Controllers):
                 self.log.info(f'Success push {job_sro} to beanstalk')
                 # quit()
 
+    @Controllers.async_retry(delay=20)   # <-- ini dia dipakai sebagai decorator
     async def dashboard_sro(self):
         jobs = self.input or [{}]
         for job in jobs:
@@ -389,6 +392,7 @@ class Stunting(Controllers):
                 self.log.info(f'Success push {job_ssro} to beanstalk')
                 # quit()
 
+    @Controllers.async_retry(delay=20)   # <-- ini dia dipakai sebagai decorator
     async def dashboard_ssro(self):
         jobs = self.input or [{}]
         for job in jobs:
@@ -426,9 +430,6 @@ class Stunting(Controllers):
                     kode_sub_giat=job.get('kode_sub_giat'),
                     url=url)
 
-            # print(res)
-            # res["nama_sro"] = job.get("nama_sro")
-            # res["kode_sro"] = job.get("kode_sro")
             datas = {
                 "nama_sro":job.get("nama_sro"),
                 "kode_sro":job.get("kode_sro"),

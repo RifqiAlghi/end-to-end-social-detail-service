@@ -1,14 +1,14 @@
 project:
-  name: sc-bloomberg-markets-data
+  name: sc-sipdhub-kemendagri
   pic: rifqi
   deployment_base_dir: source/deployment
   docker:
     image:
-      name: bloomberg-markets-data
+      name: sc-sipdhub-kemendagri
     registry:
-      address: 192.168.104.22
+      address: registry.blackeye.id
       protocol: http
-      credential: TestingClipper_regcred_dev
+      credential: harbor-credentials
     namespace: clipper/smart-crawler
   kubernetes:
     cluster: ph
