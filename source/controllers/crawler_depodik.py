@@ -260,7 +260,7 @@ class Depodik(Controllers):
         for data in datas:
             prov_code = data['kode_prov']
 
-            prov = re.sub('\W+', '_', data['nama_prov']).lower()
+            prov = re.sub(r'\W+', '_', data['nama_prov']).lower()
 
             job_prov_kab_kota = {
                 "prov": prov,
@@ -329,7 +329,7 @@ class Depodik(Controllers):
         for data in datas:
             prov_code = data['kode_prov']
 
-            prov = re.sub('\W+', '_', data['nama_prov']).lower()
+            prov = re.sub(r'\W+', '_', data['nama_prov']).lower()
 
             job_prov_kab_kota = {
                 "prov": prov,
@@ -396,7 +396,7 @@ class Depodik(Controllers):
         for data in datas:
             prov_code = data['kode_prov']
 
-            prov = re.sub('\W+', '_', data['nama_prov']).lower()
+            prov = re.sub(r'\W+', '_', data['nama_prov']).lower()
 
             job_prov_kab_kota = {
                 "prov": prov,
@@ -541,7 +541,7 @@ class Depodik(Controllers):
                 continue
 
             file_name = f'sub_rincian_objek_penyediaan_gaji_dan_tunjangan_asn'
-            path = re.sub("\W+", "", job.get("kode_sub_giat"))
+            path = re.sub(r"\W+", "", job.get("kode_sub_giat"))
             path_data = f'{job.get("path_data")}/{path}'
             s3_path = f'{path_data}/{file_name}.json'
 
@@ -624,7 +624,7 @@ class Depodik(Controllers):
                 continue
 
             file_name = 'sub_sub_rincian_objek_belanja_gaji_pokok_pns'
-            path = re.sub("\W+", "", job.get("kode_sro"))
+            path = re.sub(r"\W+", "", job.get("kode_sro"))
             path_data = f'{job.get("path_data")}/{path}'
             s3_path = f'{path_data}/{file_name}.json'
 
