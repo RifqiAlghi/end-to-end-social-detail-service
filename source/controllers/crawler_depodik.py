@@ -25,19 +25,19 @@ python main.py crawler --mode=kemendagri --type=dashboard_dapodik_cross_analisis
 python main.py --output=kemendagri_dapodik_nasional --destination=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303  crawler --mode=kemendagri --type=tabel_dapodik_nasional
 python main.py --input=kemendagri_dapodik_nasional --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_detail_dapodik_nasional --destination=beanstalk crawler --mode=kemendagri --type=detail_tabel_dapodik_nasional 
 python main.py --input=kemendagri_detail_dapodik_nasional --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_sub_rincian_dapodik_nasional --destination=beanstalk crawler --mode=kemendagri --type=sub_rincian_objek_
-python main.py --input=kemendagri_sub_rincian_dapodik_nasional --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --destination=beanstalk crawler --mode=kemendagri --type=sub_sub_rincian_objek_
+python main.py --input=kemendagri_sub_rincian_dapodik_nasional --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 crawler --mode=kemendagri --type=sub_sub_rincian_objek_
 
 # provinsi
 python main.py --output=kemendagri_dapodik_provinsi --destination=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303  crawler --mode=kemendagri --type=tabel_dapodik_provinsi
 python main.py --input=kemendagri_dapodik_provinsi --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_detail_dapodik_provinsi --destination=beanstalk crawler --mode=kemendagri --type=detail_tabel_dapodik_provinsi 
 python main.py --input=kemendagri_detail_dapodik_provinsi --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_sub_rincian_dapodik_provinsi --destination=beanstalk crawler --mode=kemendagri --type=sub_rincian_objek_provinsi
-python main.py --input=kemendagri_sub_rincian_dapodik_provinsi --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --destination=beanstalk crawler --mode=kemendagri --type=sub_sub_rincian_objek_provinsi
+python main.py --input=kemendagri_sub_rincian_dapodik_provinsi --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 crawler --mode=kemendagri --type=sub_sub_rincian_objek_provinsi
 
 # kabupaten
 python main.py --output=kemendagri_dapodik_kabupaten --destination=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303  crawler --mode=kemendagri --type=tabel_dapodik_kabupaten
 python main.py --input=kemendagri_dapodik_kabupaten --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_detail_dapodik_kabupaten --destination=beanstalk crawler --mode=kemendagri --type=detail_tabel_dapodik_kabupaten
 python main.py --input=kemendagri_detail_dapodik_kabupaten --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --output=kemendagri_sub_rincian_dapodik_kabupaten --destination=beanstalk crawler --mode=kemendagri --type=sub_rincian_objek_kabupaten
-python main.py --input=kemendagri_sub_rincian_dapodik_kabupaten --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 --destination=beanstalk crawler --mode=kemendagri --type=sub_sub_rincian_objek_kabupaten
+python main.py --input=kemendagri_sub_rincian_dapodik_kabupaten --source=beanstalk --beanstalk-host=10.11.121.100 --beanstalk-port=11303 crawler --mode=kemendagri --type=sub_sub_rincian_objek_kabupaten
 
 '''
 
@@ -830,7 +830,7 @@ class Depodik(Controllers):
 
             for data in datas:
                 job_sro = {
-                    "kode_ddn": data.get('kode_prov'),
+                    "kode_ddn": data.get('kode_ddn'),
                     "kode_sro":data.get('kode_sro'),
                     "nama_sro":data.get("nama_sro"),
                     "kode_sub_giat": data.get('kode_sub_giat'),
@@ -910,7 +910,7 @@ class Depodik(Controllers):
 
             for data in datas:
                 job_sro = {
-                    "kode_ddn": data.get('kode_prov'),
+                    "kode_ddn": data.get('kode_ddn'),
                     "kode_sro":data.get('kode_sro'),
                     "nama_sro":data.get("nama_sro"),
                     "kode_sub_giat": data.get('kode_sub_giat'),

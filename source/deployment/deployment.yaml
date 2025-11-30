@@ -361,8 +361,6 @@ spec:
             - "--source=beanstalk"
             - "--beanstalk-host=10.11.121.100"
             - "--beanstalk-port=11303"
-            - "--output=kemendagri_sub_sub_rincian_dapodik_nasional"
-            - "--destination=beanstalk"
             - crawler
             - "--mode=kemendagri"
             - "--type=sub_sub_rincian_objek_"
@@ -559,7 +557,6 @@ spec:
             - "--source=beanstalk"
             - "--beanstalk-host=10.11.121.100"
             - "--beanstalk-port=11303"
-            - "--destination=beanstalk"
             - crawler
             - "--mode=kemendagri"
             - "--type=sub_sub_rincian_objek_provinsi"
@@ -756,7 +753,6 @@ spec:
             - "--source=beanstalk"
             - "--beanstalk-host=10.11.121.100"
             - "--beanstalk-port=11303"
-            - "--destination=beanstalk"
             - crawler
             - "--mode=kemendagri"
             - "--type=sub_sub_rincian_objek_kabupaten"
