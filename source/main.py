@@ -111,7 +111,7 @@ if __name__ == "__main__":
                 asyncio.run(c.tabel_provkabkota())
 
             # get detail table
-            elif args.type == 'detail_table_seprov':
+            elif args.type == 'detail_tabel_seprov':
                 from controllers.stunting.get_detail_table import Stunting
                 c = Stunting(**args.__dict__)
                 asyncio.run(c.detail_tabel_seprovinsi())
