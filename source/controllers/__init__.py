@@ -25,7 +25,7 @@ class Controllers(ABC):
 
     def __init__(self, *args, **kwargs):
         self.config = ConfigParser()
-        self.config.read(kwargs.get("config","config.ini"))
+        self.config.read(kwargs.get("config"))
         self.log = logger
         self.ip_proxy = [
             "http://CDGpCViqj0EYiSQ1:iVb8XldT3hy0QfzO@geo.iproyal.com:12321"

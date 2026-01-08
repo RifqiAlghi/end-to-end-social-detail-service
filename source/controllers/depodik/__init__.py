@@ -33,7 +33,6 @@ from controllers import Controllers
 class DepodikControllers(Controllers):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
     def controllers(self):
         title = "Data Pokok Pendidikan (Dapodik)"
         category = "pendidikan"
