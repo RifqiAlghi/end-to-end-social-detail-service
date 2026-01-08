@@ -1,7 +1,7 @@
 project:
   name: sc-sipdhub-kemendagri
   pic: rifqi
-  deployment_base_dir: source/deployment_stunting
+  deployment_base_dir: source/deployment/stunting
   docker:
     image:
       name: sc-sipdhub-kemendagri
