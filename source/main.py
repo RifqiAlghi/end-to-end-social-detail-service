@@ -125,80 +125,83 @@ if __name__ == "__main__":
                 asyncio.run(c.dashboard_ssro())
 
 
-            # level nasional
+            # DEPODIK
+            # get dashboard
             elif args.type == 'dashboard_depodik':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_dashboard import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.dashboard_dapodik())
 
             elif args.type == 'dashboard_dapodik_jumlah_anak_sekolah':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_dashboard import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.dashboard_dapodik_jumlah_anak_sekolah())
 
             elif args.type == 'dashboard_dapodik_cross_analisis_ats_seprovinsi':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_dashboard import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.dashboard_dapodik_cross_analisis_ats_seprovinsi())
 
+            # get table
             elif args.type == 'tabel_dapodik_nasional':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_table import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.tabel_dapodik_nasional())
 
-            elif args.type == 'detail_tabel_dapodik_nasional':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.detail_tabel_dapodik_nasional())
-
-            elif args.type == 'sub_rincian_objek_':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.sub_rincian_objek_())
-
-            elif args.type == 'sub_sub_rincian_objek_':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.sub_sub_rincian_objek_())
-
-            # level provinsi
             elif args.type == 'tabel_dapodik_provinsi':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_table import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.tabel_dapodik_provinsi())
 
-            elif args.type == 'detail_tabel_dapodik_provinsi':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.detail_tabel_dapodik_provinsi())
-
-            elif args.type == 'sub_rincian_objek_provinsi':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.sub_rincian_objek_provinsi())
-
-            elif args.type == 'sub_sub_rincian_objek_provinsi':
-                from controllers.crawler_depodik import Depodik
-                c = Depodik(**args.__dict__)
-                asyncio.run(c.sub_sub_rincian_objek_provinsi())
-
-            # level kabupaten
             elif args.type == 'tabel_dapodik_kabupaten':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_table import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.tabel_dapodik_kabupaten())
 
+            # get detail table
+            elif args.type == 'detail_tabel_dapodik_nasional':
+                from controllers.depodik.get_detail_table import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.detail_tabel_dapodik_nasional())
+
+            elif args.type == 'detail_tabel_dapodik_provinsi':
+                from controllers.depodik.get_detail_table import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.detail_tabel_dapodik_provinsi())
+
             elif args.type == 'detail_tabel_dapodik_kabupaten':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_detail_table import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.detail_tabel_dapodik_kabupaten())
 
+            # get sub rincian
+            elif args.type == 'sub_rincian_objek_nasional':
+                from controllers.depodik.get_sub_rincian import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_rincian_objek_())
+
+            elif args.type == 'sub_rincian_objek_provinsi':
+                from controllers.depodik.get_sub_rincian import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_rincian_objek_provinsi())
+
             elif args.type == 'sub_rincian_objek_kabupaten':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_sub_rincian import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.sub_rincian_objek_kabupaten())
 
+            # get sub sub rincian
+            elif args.type == 'sub_sub_rincian_objek_nasional':
+                from controllers.depodik.get_sub_sub_rincian_object import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_sub_rincian_objek_())
+
+            elif args.type == 'sub_sub_rincian_objek_provinsi':
+                from controllers.depodik.get_sub_sub_rincian_object import Depodik
+                c = Depodik(**args.__dict__)
+                asyncio.run(c.sub_sub_rincian_objek_provinsi())
+
             elif args.type == 'sub_sub_rincian_objek_kabupaten':
-                from controllers.crawler_depodik import Depodik
+                from controllers.depodik.get_sub_sub_rincian_object import Depodik
                 c = Depodik(**args.__dict__)
                 asyncio.run(c.sub_sub_rincian_objek_kabupaten())

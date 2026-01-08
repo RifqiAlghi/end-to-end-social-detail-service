@@ -1,23 +1,23 @@
 import random
-import re
 import time
 import redis
 import asyncio
+import json
 
-from curl_cffi.requests import AsyncSession
+from rabbitmq.rabbitmq import RabbitMQ
+from urllib.parse import urlparse
 from faker import Faker
 from httpx import AsyncClient, Response
 from loguru import logger
-import s3fs
 from stem.control import Controller
 from stem import Signal
 from abc import ABC
 from configparser import ConfigParser
 from helpers.input import Input
 from helpers.output import Output
+from helpers.metadata import Metadata
 from library.disphub_service import DisphubService
 from library.token_management import TokenManagement
-from helpers.output.driver.s3 import S3OutputDriver
 
 class Controllers(ABC):
 
@@ -25,7 +25,7 @@ class Controllers(ABC):
 
     def __init__(self, *args, **kwargs):
         self.config = ConfigParser()
-        self.config.read(kwargs.get("config"))
+        self.config.read(kwargs.get("config","config.ini"))
         self.log = logger
         self.ip_proxy = [
             "http://CDGpCViqj0EYiSQ1:iVb8XldT3hy0QfzO@geo.iproyal.com:12321"
@@ -52,41 +52,13 @@ class Controllers(ABC):
         self.base_url = "https://sipdhub.kemendagri.go.id"
         self.disphub_service = DisphubService()
         self.token = TokenManagement()
+        self.metadata = Metadata()
+        self.rabbit = RabbitMQ()
 
-        # self.client_kwargs = {
-        #     "key": self.config.get("s3fs", "access_key"),
-        #     "secret": self.config.get("s3fs", "secret_key"),
-        #     "endpoint_url": self.config.get("s3fs", "url"),
-        #     "anon": False,
-        # }
-        # self.s3 = s3fs.core.S3FileSystem(**self.client_kwargs)
-        # self.s3_bucket = self.config.get("s3fs", "buckets")
-
-
-    # async def main(self):
-    #     # await self.handler()
-    #
-    #     jobs = self.input or [{}]
-    #     for job in jobs:
-    #         if not job:
-    #             self.log.info("No jobs available")
-    #             continue
-    #         self.job = job
-    #         try:
-    #             await self.handler(job)
-    #         except Exception as e:
-    #             # raise e
-    #             self.exceptions_handler(e)
 
     async def handler(self, job: dict):
         pass
 
-    # def exceptions_handler(self, e):
-    #     self.log.error(e)
-    #     if re.search("Too Many Requests", str(e)):
-    #         self.input.exception_handler(e, action="bury")
-    #     else:
-    #         self.input.exception_handler(e, action="delete")
 
     async def get_proxy_webshare(self):
         session: AsyncClient = AsyncClient()
@@ -169,3 +141,42 @@ class Controllers(ABC):
             return wrapper
 
         return decorator
+
+    async def meta_data(
+            self,link,
+            s3_path,
+            file_size,
+            file_name,
+            range_data,
+            title,
+            category,
+            subtitle=None):
+            domain = urlparse(link).netloc
+
+            metadata = self.metadata.generate(
+                link=link,
+                tags=[domain, 'statistik', 'kementerian'],
+                source=domain,
+                title=title,
+                sub_title=subtitle,
+                category=category,
+                range_data=range_data,
+                path_data=s3_path,
+                path=[s3_path],
+                region='Indonesia',
+                level='Nasional',
+                schedule_interval='yearly',
+                crawl_method='Api',
+                content_type=['json'],
+                file_size=file_size
+            )
+
+            # os.makedirs(f"metadata/", exist_ok=True)
+            # with open(f"metadata/{file_name}.json", "w", encoding="utf-8") as f:
+            #     json.dump(metadata, f, indent=2, ensure_ascii=False)
+
+            # file_size = os.path.getsize(s3_path)
+
+            message = json.dumps(metadata)
+            self.rabbit.send('portal.request', 'portal.request.se', message)
+            self.log.success(f"success send metadata to rabbitmq {file_name}")
