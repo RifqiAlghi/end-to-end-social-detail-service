@@ -92,37 +92,40 @@ if __name__ == "__main__":
                 asyncio.run(c.dashboard_ssro())
 
 
-
-
+            # STUNTING
+            # get dashboard
             elif args.type == 'dashboard_stunting':
-                from controllers.crawler_stunting import Stunting
+                from controllers.stunting.get_dashboard import Stunting
                 c = Stunting(**args.__dict__)
                 asyncio.run(c.dashboard_beresiko_stunting())
 
-            elif args.type == 'table_stunting_seprov':
-                from controllers.crawler_stunting import Stunting
+            # get table
+            elif args.type == 'tabel_stunting_seprov':
+                from controllers.stunting.get_table import Stunting
                 c = Stunting(**args.__dict__)
                 asyncio.run(c.tabel_seprovinsi())
 
             elif args.type == 'tabel_stunting_provkabkota':
-                from controllers.crawler_stunting import Stunting
+                from controllers.stunting.get_table import Stunting
                 c = Stunting(**args.__dict__)
                 asyncio.run(c.tabel_provkabkota())
 
-            elif args.type == 'dashboard_stunting_sub_giat':
-                from controllers.crawler_stunting import Stunting
+            # get detail table
+            elif args.type == 'detail_table_seprov':
+                from controllers.stunting.get_detail_table import Stunting
                 c = Stunting(**args.__dict__)
-                asyncio.run(c.dashboard_sub_giat())
+                asyncio.run(c.detail_tabel_seprovinsi())
 
-            elif args.type == 'dashboard_stunting_sro':
-                from controllers.crawler_stunting import Stunting
+            elif args.type == 'detail_tabel_provkabkota':
+                from controllers.stunting.get_detail_table import Stunting
                 c = Stunting(**args.__dict__)
-                asyncio.run(c.dashboard_sro())
+                asyncio.run(c.detail_tabel_provkabkota())
 
-            elif args.type == 'dashboard_stunting_ssro':
-                from controllers.crawler_stunting import Stunting
+            # get sub rincian
+            elif args.type == 'sub_rincian':
+                from controllers.stunting.get_sub_rincian import Stunting
                 c = Stunting(**args.__dict__)
-                asyncio.run(c.dashboard_ssro())
+                asyncio.run(c.sub_rincian())
 
 
             # DEPODIK

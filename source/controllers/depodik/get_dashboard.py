@@ -43,6 +43,8 @@ class Depodik(Controllers):
                 tahun=self.tahun,
                 tahun_data=self.tahun_data,
                 url=url)
+        elif res.get('status') == '500':
+            self.log.error('Failed load data')
 
         data = res.get('data')
         data["tahun_data"] = self.tahun_data
@@ -93,6 +95,8 @@ class Depodik(Controllers):
                 token=new_token,
                 json_data=json_data,
                 url=url)
+        elif res.get('status') == '500':
+            self.log.error('Failed load data')
 
         datas = {
             "tahun_data": self.tahun_data,
@@ -146,6 +150,8 @@ class Depodik(Controllers):
                 tahun=self.tahun,
                 tahun_data=self.tahun_data,
                 url=url)
+        elif res.get('status') == '500':
+            self.log.error('Failed load data')
 
         datas = res.get('data')
         file_name = f'dashboard_dapodik_cross_analisis_ats_seprovinsi'
