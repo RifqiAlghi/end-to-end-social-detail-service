@@ -85,9 +85,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
@@ -184,9 +181,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
@@ -283,9 +277,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
@@ -381,9 +372,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
@@ -478,9 +466,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
@@ -575,9 +560,6 @@ spec:
             - mountPath: /app/config.ini
               name: config
               subPath: config.ini
-            - mountPath: /app/rabbitmq.yaml
-              name: config
-              subPath: rabbitmq
             - mountPath: /app/logging.yaml
               name: config
               subPath: logging.yaml
