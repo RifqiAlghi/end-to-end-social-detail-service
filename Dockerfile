@@ -1,14 +1,14 @@
 FROM python:3.12-slim
 
+# 1. Set working directory ke /app (INI KUNCI UTAMA)
 WORKDIR /app
 
-COPY source/requirements.txt requirements.txt
+# 2. Install dependencies
+COPY source/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-RUN pip install -r requirements.txt
-# RUN playwright install chromium --with-deps
+# 3. Copy source code ke /app
+COPY source/ /app/
 
-COPY . .
-
-WORKDIR /app/source
-
-ENTRYPOINT ["python", "main.py" ]
+# 4. Jalankan aplikasi
+ENTRYPOINT ["python", "main.py"]
