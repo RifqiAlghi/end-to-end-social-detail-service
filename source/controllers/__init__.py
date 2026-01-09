@@ -16,7 +16,6 @@ from configparser import ConfigParser
 from helpers.input import Input
 from helpers.output import Output
 from helpers.metadata import Metadata
-from library.disphub_service import DisphubService
 from library.token_management import TokenManagement
 
 class Controllers(ABC):
@@ -47,13 +46,9 @@ class Controllers(ABC):
             password=kwargs.get("ssdb_password"),
             max_connections=500,
         )
-        self.email = 'admin@example.com'
-        self.password = 'boO#AqJf4NGFxhdQ0hME'
-        self.base_url = "https://sipdhub.kemendagri.go.id"
-        self.disphub_service = DisphubService()
         self.token = TokenManagement()
         self.metadata = Metadata()
-        self.rabbit = RabbitMQ()
+        # self.rabbit = RabbitMQ()
 
 
     async def handler(self, job: dict):
@@ -141,42 +136,3 @@ class Controllers(ABC):
             return wrapper
 
         return decorator
-
-    async def meta_data(
-            self,link,
-            s3_path,
-            file_size,
-            file_name,
-            range_data,
-            title,
-            category,
-            subtitle=None):
-            domain = urlparse(link).netloc
-
-            metadata = self.metadata.generate(
-                link=link,
-                tags=[domain, 'statistik', 'kementerian'],
-                source=domain,
-                title=title,
-                sub_title=subtitle,
-                category=category,
-                range_data=range_data,
-                path_data=s3_path,
-                path=[s3_path],
-                region='Indonesia',
-                level='Nasional',
-                schedule_interval='yearly',
-                crawl_method='Api',
-                content_type=['json'],
-                file_size=file_size
-            )
-
-            # os.makedirs(f"metadata/", exist_ok=True)
-            # with open(f"metadata/{file_name}.json", "w", encoding="utf-8") as f:
-            #     json.dump(metadata, f, indent=2, ensure_ascii=False)
-
-            # file_size = os.path.getsize(s3_path)
-
-            message = json.dumps(metadata)
-            self.rabbit.send('portal.request', 'portal.request.se', message)
-            self.log.success(f"success send metadata to rabbitmq {file_name}")

@@ -30,7 +30,7 @@ class Metadata:
             "schedule_interval": kwargs.get('schedule_interval'),
             "crawl_method" : kwargs.get('crawl_method'),
             "content_type" : content_type if isinstance(content_type, list) else [content_type],
-            "file_size" : kwargs.get('file_size',None)
+            "file_size" : kwargs.get('file_size',None),
         }
         
         return metadata
