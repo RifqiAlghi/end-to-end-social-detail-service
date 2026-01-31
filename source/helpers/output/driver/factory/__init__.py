@@ -5,6 +5,8 @@ from helpers.output.driver.beanstalk import BeanstalkOutputDriver
 from helpers.output.driver.kafka import KafkaOutputDriver
 from helpers.output.driver.std import StdOutputDriver
 from helpers.output.driver.rabbitmq import RabbitMQOutputDriver
+from helpers.output.driver.redis import RedisOutputDriver
+
 
 
 class OutputDriverFactory:
@@ -22,6 +24,8 @@ class OutputDriverFactory:
             return OutputDriverFactory.create_file_output_driver(*args, **kwargs)
         elif destination == "rabbit":
             return OutputDriverFactory.create_rabbit_output_driver(*args, **kwargs)
+        elif destination == "redis":
+            return OutputDriverFactory.create_redis_output_driver(*args, **kwargs)
         else:
             raise OutputDriverNotRecognizeException()
 
@@ -75,3 +79,15 @@ class OutputDriverFactory:
     @staticmethod
     def create_file_output_driver(*args, **kwargs):
         return FileOutputDriver(kwargs.pop("output"), *args, **kwargs)
+
+    @staticmethod
+    def create_redis_output_driver(*args, **kwargs):
+        return RedisOutputDriver(
+            host=kwargs.pop("redis_host"),
+            port=kwargs.pop("redis_port", 6379),
+            db=kwargs.pop("redis_db", 0),
+            password=kwargs.pop("redis_password", None),
+            key_prefix=kwargs.pop("redis_key_prefix", "crawl"),
+            *args,
+            **kwargs
+        )

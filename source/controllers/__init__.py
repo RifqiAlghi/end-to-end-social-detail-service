@@ -2,10 +2,9 @@ import random
 import time
 import redis
 import asyncio
-import json
+import re
+import hashlib
 
-from rabbitmq.rabbitmq import RabbitMQ
-from urllib.parse import urlparse
 from faker import Faker
 from httpx import AsyncClient, Response
 from loguru import logger
@@ -15,8 +14,6 @@ from abc import ABC
 from configparser import ConfigParser
 from helpers.input import Input
 from helpers.output import Output
-from helpers.metadata import Metadata
-from library.token_management import TokenManagement
 
 class Controllers(ABC):
 
@@ -26,10 +23,8 @@ class Controllers(ABC):
         self.config = ConfigParser()
         self.config.read(kwargs.get("config","config.ini"))
         self.log = logger
-        self.ip_proxy = [
-            "http://CDGpCViqj0EYiSQ1:iVb8XldT3hy0QfzO@geo.iproyal.com:12321"
-        ]
         self.faker = Faker()
+
         if kwargs.get("source"):
             self.input_name = kwargs.get("input")
             self.source_name = kwargs.get("source")
@@ -46,14 +41,32 @@ class Controllers(ABC):
             password=kwargs.get("ssdb_password"),
             max_connections=500,
         )
-        self.token = TokenManagement()
-        self.metadata = Metadata()
-        # self.rabbit = RabbitMQ()
 
+    async def main(self):
+        jobs = self.input or [{}]
+        for job in jobs:
+            if not job:
+                self.log.info("No job available")
+                continue
+            self.job = job
+            try:
+                await self.handler(job)
+            except Exception as e:
+                self.exceptions_handler(e)
 
     async def handler(self, job: dict):
         pass
 
+
+    def exceptions_handler(self, e):
+        # self.log.error(e)
+        if re.search("Too Many Requests", str(e)):
+            self.input.exception_handler(e, action="bury")
+        else:
+            self.input.exception_handler(e, action="delete")
+
+    def hash_url(self,url: str) -> str:
+        return hashlib.sha1(url.encode("utf-8")).hexdigest()
 
     async def get_proxy_webshare(self):
         session: AsyncClient = AsyncClient()
@@ -81,28 +94,6 @@ class Controllers(ABC):
         self.log.info(f"using proxy: {proxies}")
 
         return proxies
-
-    def get_proxy(self):
-        proxy_url = random.choices(self.ip_proxy)[0]
-        proxies = {
-            "http://": proxy_url,
-            "https://": proxy_url,
-        }
-        self.log.info(f"using proxy: {proxies}")
-
-        return proxies
-
-    def __change_ip(self, password):
-        controller: Controller = Controller.from_port(
-            address=self.IP_SERVICE_TOR, port=32091
-        )
-        controller.authenticate(password=password)
-        controller.signal(Signal.NEWNYM)
-        for i in range(round(controller.get_newnym_wait()), 0, -1):
-            self.log.info(f"waiting change ip {i:>2d} s")
-            time.sleep(1)
-        self.log.success("success change ip")
-        time.sleep(2)
 
     @staticmethod
     def async_retry(delay: int = 60, exceptions=(Exception,)):

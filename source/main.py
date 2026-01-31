@@ -8,7 +8,7 @@ if __name__ == "__main__":
     argp.add_argument("-d", "--destination", dest="destination", type=str)
     argp.add_argument("-i", "--input", dest="input", type=str)
     argp.add_argument("-o", "--output", dest="output", type=str)
-    
+
     argp.add_argument("--beanstalk-host", dest="beanstalk_host", type=str)
     argp.add_argument("--beanstalk-port", dest="beanstalk_port", type=int)
     argp.add_argument("--bootstrap-servers", dest="bootstrap_servers", type=str)
@@ -34,11 +34,9 @@ if __name__ == "__main__":
     
     if args.which == "crawler":
         if args.mode == "bnpb":
-            if args.type == 'dampak':
-                from controllers.dampak import BnpbDampak
-                c = BnpbDampak(**args.__dict__)
+            # MENU DAMPAK
+            if args.type == 'dampak_general':
+                from controllers.dampak.dampak_nofilter import Crawler
+                c = Crawler(**args.__dict__)
                 asyncio.run(c.main())
-            elif args.type == 'pendataan_pengungsi_terpilah':
-                from controllers.pendataan_pengungsi_terpilah.jenis_kelamin_dan_kelompok_umur import JenisKelaminDanKelompokUmur
-                c = JenisKelaminDanKelompokUmur(**args.__dict__)
-                asyncio.run(c.main())
+
