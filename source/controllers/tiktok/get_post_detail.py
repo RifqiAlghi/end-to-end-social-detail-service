@@ -3,7 +3,7 @@ import srsly
 from datetime import datetime
 
 from helpers.tiktok.get_post_id import get_post_id
-from library.tiktok.get_detail import get_data
+from library.tiktok.tiktok_service import get_data
 from helpers.tiktok.mapper import Mapper
 from helpers.tiktok.mapper import MappingError
 from helpers.redis_cache import RedisCache

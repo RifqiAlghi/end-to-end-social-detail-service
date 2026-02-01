@@ -4,23 +4,6 @@ import asyncio
 if __name__ == "__main__":
     argp = argparse.ArgumentParser()
     argp.add_argument("-c", "--config", dest="config", type=str, default="config.ini")
-    argp.add_argument("-s", "--source", dest="source", type=str)
-    argp.add_argument("-d", "--destination", dest="destination", type=str)
-    argp.add_argument("-i", "--input", dest="input", type=str)
-    argp.add_argument("-o", "--output", dest="output", type=str)
-
-    argp.add_argument("--beanstalk-host", dest="beanstalk_host", type=str)
-    argp.add_argument("--beanstalk-port", dest="beanstalk_port", type=int)
-    argp.add_argument("--bootstrap-servers", dest="bootstrap_servers", type=str)
-    argp.add_argument("--nsqd-http-address", dest="nsqd_http_address", type=str)
-    argp.add_argument("--rabbit-host", dest="rabbit_host", type=str)
-    argp.add_argument("--rabbit-port", dest="rabbit_port", type=str)
-    argp.add_argument("--rabbit-username", dest="rabbit_username", type=str)
-    argp.add_argument("--rabbit-password", dest="rabbit_password", type=str)
-    argp.add_argument("--rabbit-virtual-host", dest="rabbit_virtual_host", type=str)
-    argp.add_argument("--rabbit-exchange", dest="exchange", type=str)
-    argp.add_argument("--rabbit-routing-keys", dest="routing_keys", type=str)
-
 
     argp_sub = argp.add_subparsers(title="action", help="-h / --help to see usage")
 
@@ -33,10 +16,22 @@ if __name__ == "__main__":
     args = argp.parse_args()
     
     if args.which == "crawler":
-        if args.mode == "bnpb":
-            # MENU DAMPAK
-            if args.type == 'dampak_general':
-                from controllers.dampak.dampak_nofilter import Crawler
-                c = Crawler(**args.__dict__)
+        if args.mode == "detail":
+            if args.type == 'tiktok':
+                from controllers.tiktok.get_post_detail import GetDetail
+                c = GetDetail(
+                    input = "tiktok_detail_test",
+                    source="beanstalk",
+                    beanstalk_host="10.11.121.100",
+                    beanstalk_port="11303",
+
+                    # OUTPUT (REDIS)
+                    destination="redis",
+                    output="crawl_state",
+                    redis_host="192.168.20.175",
+                    redis_port=6379,
+                    redis_db=9,
+                    redis_key_prefix="crawl_detail:state",
+                    )
                 asyncio.run(c.main())
 
